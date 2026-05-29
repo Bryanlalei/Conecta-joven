@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/api/send-welcome-email",     "destination": "/api/send-welcome-email" },
+    { "source": "/api/send-application-email", "destination": "/api/send-application-email" }
+  ]
+}
