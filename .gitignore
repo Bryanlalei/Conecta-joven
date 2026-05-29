@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Credenciales — NUNCA subir al repo
+.env
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="ConectaJoven Cartagena — Plataforma de oportunidades juveniles.">
+  <meta name="theme-color" content="#6366F1">
+  <title>ConectaJoven Cartagena</title>
+  <!-- Todo local — sin dependencias externas -->
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       PANTALLA DE AUTENTICACIÓN
+       Mostrada cuando no hay sesión activa
+  ════════════════════════════════════════ -->
+  <div id="auth-screen" class="auth-screen">
+    <!-- Renderizado por auth.js → renderAuthScreen() -->
+  </div>
+
+  <!-- ════════════════════════════════════════
+       APP PRINCIPAL
+       Oculta hasta que el usuario se autentique
+  ════════════════════════════════════════ -->
+  <div id="app-wrapper" style="display:none">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="topnav">
+      <button class="btn-icon hamburger-btn" onclick="openSidebar()" aria-label="Menú">☰</button>
+
+      <div class="topnav-logo">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="url(#lg1)"/>
+            <circle cx="18" cy="10" r="3" fill="white"/>
+            <circle cx="9"  cy="25" r="3" fill="rgba(255,255,255,.85)"/>
+            <circle cx="27" cy="25" r="3" fill="rgba(255,255,255,.85)"/>
+            <line x1="18" y1="10" x2="9"  y2="25" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="10" x2="27" y2="25" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9"  y1="25" x2="27" y2="25" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="1.5" fill="rgba(255,255,255,.4)"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#6366F1"/><stop offset="1" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">ConectaJoven</span>
+      </div>
+
+      <div class="topnav-search">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Buscar oportunidades, organizaciones..."
+          autocomplete="off" aria-label="Buscar">
+      </div>
+
+      <div class="topnav-actions">
+        <button class="btn-icon" onclick="navigate('alerts')" title="Alertas">
+          🔔
+          <span class="badge" id="alert-badge" style="display:none"></span>
+        </button>
+        <!-- User menu — inyectado por initApp() -->
+        <div id="user-menu-btn"></div>
+      </div>
+    </nav>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <p class="sidebar-section-title">Principal</p>
+        <button class="sidebar-nav-item active" data-view="home" onclick="navigate('home')">
+          <span class="nav-icon">🏠</span> Inicio
+        </button>
+        <button class="sidebar-nav-item" data-view="explore" onclick="navigate('explore')">
+          <span class="nav-icon">🔍</span> Explorar
+        </button>
+
+        <p class="sidebar-section-title">Descubrir</p>
+        <button class="sidebar-nav-item" data-view="organizations" onclick="navigate('organizations')">
+          <span class="nav-icon">🏢</span> Organizaciones
+        </button>
+        <button class="sidebar-nav-item" data-view="map" onclick="navigate('map')">
+          <span class="nav-icon">🗺️</span> Mapa
+        </button>
+        <button class="sidebar-nav-item" data-view="agenda" onclick="navigate('agenda')">
+          <span class="nav-icon">📅</span> Agenda
+        </button>
+
+        <!-- Sección Personal — inyectada por updateTopnav() según rol -->
+        <div id="personal-sidebar-section"></div>
+
+        <!-- Sección Admin — inyectada por updateTopnav() si role=admin -->
+        <div id="admin-sidebar-section"></div>
+
+        <!-- Cerrar sesión — siempre al fondo del sidebar -->
+        <div id="sidebar-logout" style="padding:12px 12px 0"></div>
+
+        <p class="sidebar-section-title">Categorías</p>
+        <button class="sidebar-nav-item" onclick="navigate('explore',{category:'empleabilidad'})">
+          <span class="nav-icon">💼</span> Empleabilidad
+        </button>
+        <button class="sidebar-nav-item" onclick="navigate('explore',{category:'convocatoria'})">
+          <span class="nav-icon">📢</span> Convocatorias
+        </button>
+        <button class="sidebar-nav-item" onclick="navigate('explore',{category:'participacion'})">
+          <span class="nav-icon">🗳️</span> Participación
+        </button>
+        <button class="sidebar-nav-item" onclick="navigate('explore',{category:'formacion'})">
+          <span class="nav-icon">📚</span> Formación
+        </button>
+        <button class="sidebar-nav-item" onclick="navigate('explore',{category:'emprendimiento'})">
+          <span class="nav-icon">🚀</span> Emprendimiento
+        </button>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content" id="main-content" role="main">
+        <div class="loading-placeholder">
+          <div class="loading-spinner"></div>
+        </div>
+      </main>
+
+    </div><!-- /layout -->
+
+    <!-- BOTTOM NAV — contenido inyectado por updateTopnav() según rol -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navegación inferior">
+      <!-- Inyectado por updateTopnav() -->
+    </nav>
+
+  </div><!-- /app-wrapper -->
+
+  <!-- MODAL — siempre presente, fuera del app-wrapper -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- USER DROPDOWN -->
+  <div class="user-dropdown" id="user-dropdown" style="display:none">
+    <div class="user-dropdown-info" id="user-dropdown-info"></div>
+    <div class="user-dropdown-divider"></div>
+    <button class="user-dropdown-item" onclick="authLogout()">🚪 Cerrar sesión</button>
+  </div>
+
+  <!-- SCRIPTS (orden importa) -->
+  <script src="leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
