@@ -1,14 +1,17 @@
 {
   "name": "conectajoven",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Plataforma digital de oportunidades juveniles para Cartagena",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev":   "node server.js"
   },
-  "keywords": [],
-  "author": "",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["cartagena", "juventud", "oportunidades"],
+  "author": "Bryanlalei",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

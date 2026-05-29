@@ -23,8 +23,9 @@ function loadEnv() {
 loadEnv();
 
 // ── Config ───────────────────────────────────────────────────
-const PORT = 3000;
-const ROOT  = __dirname;
+const PORT    = process.env.PORT || 3000;          // Render asigna PORT dinámico
+const ROOT    = __dirname;
+const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
 
 const MIME = {
   '.html':  'text/html; charset=utf-8',
@@ -173,7 +174,7 @@ function buildWelcomeEmail({ name, email, role, orgName }) {
 
       <!-- CTA Button -->
       <div style="text-align:center">
-        <a href="http://localhost:3000"
+        <a href="${APP_URL}"
           style="display:inline-block;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:white;padding:15px 36px;border-radius:50px;font-size:.9rem;font-weight:800;text-decoration:none;letter-spacing:-.01em;box-shadow:0 8px 24px rgba(99,102,241,.35)">
           Ir a ConectaJoven →
         </a>
@@ -301,7 +302,7 @@ function buildStatusUpdateEmail({ app, status, note }) {
       <p style="font-weight:600;color:#1E293B;margin:0 0 6px">Hola ${app.applicantName},</p>
       <p style="font-size:.875rem;color:#475569;line-height:1.65;margin:0 0 20px">${body}</p>
       ${note ? `<div style="background:#F8FAFC;border-radius:10px;padding:14px;border-left:4px solid ${accepted?'#10B981':'#94A3B8'}"><div style="font-size:.7rem;font-weight:800;color:#94A3B8;margin-bottom:6px;text-transform:uppercase">Mensaje de la organización</div><div style="font-size:.83rem;color:#475569;font-style:italic">"${note}"</div></div>` : ''}
-      ${accepted ? `<div style="text-align:center;margin-top:20px"><a href="http://localhost:3000" style="display:inline-block;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:white;padding:12px 28px;border-radius:50px;font-size:.875rem;font-weight:700;text-decoration:none">Ir a ConectaJoven →</a></div>` : ''}
+      ${accepted ? `<div style="text-align:center;margin-top:20px"><a href="${APP_URL}" style="display:inline-block;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:white;padding:12px 28px;border-radius:50px;font-size:.875rem;font-weight:700;text-decoration:none">Ir a ConectaJoven →</a></div>` : ''}
     </div>
     <div style="text-align:center;font-size:.7rem;color:#94A3B8;margin-top:12px"><strong>ConectaJoven Cartagena</strong></div>
   </div></body></html>`;
@@ -434,7 +435,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀  ConectaJoven corriendo en http://localhost:${PORT}`);
   console.log(`📁  Sirviendo: ${ROOT}\n`);
 });
